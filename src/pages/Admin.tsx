@@ -15,7 +15,8 @@ import {
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { useEffect, useState } from 'react'
-import type { Project } from '../types/project'
+import type { Project, ProjectFormData } from '../types/project'
+import type { AdminSection } from '../types/admin'
 import {
   createProject,
   getProjects,
@@ -27,24 +28,11 @@ import {
 import ProjectForm from '../components/admin/ProjectForm'
 import PortfolioContent from '../components/admin/PortfolioContent'
 
-interface ProjectFormData {
-  title: string
-  description: string
-  technologies: string[]
-  github_url: string | null
-  demo_url: string | null
-  is_published: boolean
-  imageFile: File | null
-  removeImage: boolean
-}
-
 function Admin() {
   const navigate = useNavigate()
   const { signOut } = useAuth()
 
-  const [activeSection, setActiveSection] = useState<
-    'dashboard' | 'proyectos' | 'contenido'
-  >('dashboard')
+  const [activeSection, setActiveSection] = useState<AdminSection>('dashboard')
 
   const [menuOpen, setMenuOpen] = useState(false)
   const [projects, setProjects] = useState<Project[]>([])
@@ -79,9 +67,7 @@ function Admin() {
     navigate('/login')
   }
 
-  function handleSectionChange(
-    section: 'dashboard' | 'proyectos' | 'contenido'
-  ) {
+  function handleSectionChange(section: AdminSection) {
     setActiveSection(section)
     setMenuOpen(false)
   }
@@ -214,9 +200,7 @@ function Admin() {
     }
   }
 
-  const navButtonClass = (
-    section: 'dashboard' | 'proyectos' | 'contenido'
-  ) =>
+  const navButtonClass = (section: AdminSection) =>
     `flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm transition ${
       activeSection === section
         ? 'bg-violet-600/20 text-violet-300'

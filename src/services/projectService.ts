@@ -1,6 +1,6 @@
 
 import { supabase } from '../lib/supabase'
-import type { Project } from '../types/project'
+import type { Project, ProjectInput } from '../types/project'
 import {
   STORAGE_BUCKETS,
   getPathFromPublicUrl,
@@ -35,7 +35,7 @@ export async function getPublishedProjects(): Promise<Project[]> {
 
 // Crear un proyecto
 export async function createProject(
-  project: Omit<Project, 'id' | 'created_at'>
+  project: ProjectInput
 ): Promise<Project> {
   const { data, error } = await supabase
     .from('projects')
@@ -51,7 +51,7 @@ export async function createProject(
 // Actualizar un proyecto
 export async function updateProject(
   id: string,
-  updates: Partial<Omit<Project, 'id' | 'created_at'>>
+  updates: Partial<ProjectInput>
 ): Promise<Project> {
   const { data, error } = await supabase
     .from('projects')

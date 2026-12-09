@@ -1,19 +1,10 @@
 
 import { useEffect, useState, useMemo, type FormEvent, type ChangeEvent } from 'react'
-import type { Project } from '../../types/project'
+import type { Project, ProjectFormData } from '../../types/project'
 
 interface ProjectFormProps {
   onCancel: () => void
-  onSubmit: (project: {
-    title: string
-    description: string
-    technologies: string[]
-    github_url: string | null
-    demo_url: string | null
-    is_published: boolean
-    imageFile: File | null
-    removeImage: boolean
-  }) => Promise<void>
+  onSubmit: (project: ProjectFormData) => Promise<void>
   initialProject?: Project | null
 }
 
