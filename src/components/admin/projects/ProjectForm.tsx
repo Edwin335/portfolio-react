@@ -1,11 +1,11 @@
 
 import { useEffect, useState, useMemo, type FormEvent, type ChangeEvent } from 'react'
-import type { Project, ProjectFormData } from '../../types/project'
-import Button from '../ui/Button'
-import Field from '../ui/Field'
-import Input from '../ui/Input'
-import Select from '../ui/Select'
-import Textarea from '../ui/Textarea'
+import type { Project, ProjectFormData } from '../../../types/project'
+import Button from '../../ui/Button'
+import Field from '../../ui/Field'
+import Input from '../../ui/Input'
+import Select from '../../ui/Select'
+import Textarea from '../../ui/Textarea'
 
 interface ProjectFormProps {
   onCancel: () => void

@@ -5,17 +5,17 @@ import { Plus, Trash2, Save, X, ImagePlus } from 'lucide-react'
 import {
   getPortfolioContent,
   updatePortfolioContent,
-} from '../../services/portfolioContentService'
+} from '../../../services/portfolioContentService'
 import {
   deleteSkillIcons,
   uploadSkillIcon,
-} from '../../services/skillIconService'
-import type { SkillCategory } from '../../types/portfolioContent'
-import Button from '../ui/Button'
-import Field from '../ui/Field'
-import Input from '../ui/Input'
-import Label from '../ui/Label'
-import Textarea from '../ui/Textarea'
+} from '../../../services/skillIconService'
+import type { SkillCategory } from '../../../types/portfolioContent'
+import Button from '../../ui/Button'
+import Field from '../../ui/Field'
+import Input from '../../ui/Input'
+import Label from '../../ui/Label'
+import Textarea from '../../ui/Textarea'
 
 function SkillsForm() {
   const [eyebrow, setEyebrow] = useState('')

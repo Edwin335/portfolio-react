@@ -4,12 +4,12 @@ import { Plus, Trash2, Save } from 'lucide-react'
 import {
   getPortfolioContent,
   updatePortfolioContent,
-} from '../../services/portfolioContentService'
-import type { AboutCard } from '../../types/portfolioContent'
-import Button from '../ui/Button'
-import Field from '../ui/Field'
-import Input from '../ui/Input'
-import Textarea from '../ui/Textarea'
+} from '../../../services/portfolioContentService'
+import type { AboutCard } from '../../../types/portfolioContent'
+import Button from '../../ui/Button'
+import Field from '../../ui/Field'
+import Input from '../../ui/Input'
+import Textarea from '../../ui/Textarea'
 
 function AboutForm() {
   const [eyebrow, setEyebrow] = useState('')

@@ -4,8 +4,8 @@ import { UserRound, Code2, Mail } from 'lucide-react'
 import AboutForm from './AboutForm'
 import SkillsForm from './SkillsForm'
 import ContactForm from './ContactForm'
-import type { ContentTab } from '../../types/admin'
-import Card from '../ui/Card'
+import type { ContentTab } from '../../../types/admin'
+import Card from '../../ui/Card'
 
 function PortfolioContent() {
   const [activeTab, setActiveTab] = useState<ContentTab>('about')
