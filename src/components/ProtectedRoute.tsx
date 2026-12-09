@@ -1,33 +1,23 @@
+import type { ReactNode } from 'react'
 import { Navigate } from 'react-router-dom'
-import { useEffect, useState } from 'react'
-import { supabase } from '../lib/supabase'
+import { useAuth } from '../hooks/useAuth'
 
 interface ProtectedRouteProps {
-  children: React.ReactNode
+  children: ReactNode
 }
 
 function ProtectedRoute({ children }: ProtectedRouteProps) {
-  const [loading, setLoading] = useState(true)
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
-
-  useEffect(() => {
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setIsAuthenticated(!!session)
-      setLoading(false)
-    })
-
-    return () => {
-      subscription.unsubscribe()
-    }
-  }, [])
+  const { session, loading } = useAuth()
 
   if (loading) {
-    return <p className="p-8 text-white">Verificando sesión...</p>
+    return (
+      <div className="min-h-screen bg-app-bg p-8 text-white">
+        <p>Verificando sesión...</p>
+      </div>
+    )
   }
 
-  if (!isAuthenticated) {
+  if (!session) {
     return <Navigate to="/login" replace />
   }
 

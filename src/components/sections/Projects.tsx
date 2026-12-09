@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react'
 import { Code2, ExternalLink, FolderCode } from 'lucide-react'
 import type { Project } from '../../types/project'
 import { getPublishedProjects } from '../../services/projectService'
+import SectionHeader from '../ui/SectionHeader'
+import StatusMessage from '../ui/StatusMessage'
 
 function Projects() {
   const [projects, setProjects] = useState<Project[]>([])
@@ -25,30 +27,26 @@ function Projects() {
   }, [])
 
   return (
-    <section id="proyectos" className="bg-[#080814] px-6 py-24">
+    <section id="proyectos" className="bg-app-bg px-6 py-24">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-14 text-center">
-          <span className="text-sm font-semibold uppercase tracking-widest text-violet-400">
-            Mi trabajo
-          </span>
-
-          <h2 className="mt-3 text-4xl font-bold text-white">
-            Mis <span className="text-violet-400">proyectos</span>
-          </h2>
-
-          <p className="mt-4 text-gray-400">
-            Algunos proyectos en los que he trabajado.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="Mi trabajo"
+          title={
+            <>
+              Mis <span className="text-violet-400">proyectos</span>
+            </>
+          }
+          description="Algunos proyectos en los que he trabajado."
+        />
 
         {loading ? (
-          <p className="py-12 text-center text-gray-400">
+          <StatusMessage status="loading" className="py-12">
             Cargando proyectos...
-          </p>
+          </StatusMessage>
         ) : error ? (
-          <p className="py-12 text-center text-red-400">
+          <StatusMessage status="error" className="py-12">
             {error}
-          </p>
+          </StatusMessage>
         ) : projects.length === 0 ? (
           <p className="py-12 text-center text-gray-400">
             Próximamente encontrarás aquí mis proyectos.
@@ -61,7 +59,7 @@ function Projects() {
                 className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition hover:-translate-y-2 hover:border-violet-500/50"
               >
                 {/* Imagen del proyecto */}
-                <div className="flex h-44 items-center justify-center overflow-hidden bg-gradient-to-br from-violet-950 to-[#171329]">
+                <div className="flex h-44 items-center justify-center overflow-hidden bg-gradient-to-br from-violet-950 to-app-surface-violet">
                   {project.image_url ? (
                     <img
                       src={project.image_url}

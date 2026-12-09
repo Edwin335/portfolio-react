@@ -3,6 +3,7 @@ import { Code2, GraduationCap, Lightbulb } from 'lucide-react'
 
 import { getPortfolioContent } from '../../services/portfolioContentService'
 import type { AboutCard } from '../../types/portfolioContent'
+import StatusMessage from '../ui/StatusMessage'
 
 const cardIcons = [GraduationCap, Code2, Lightbulb]
 const cardOffsets = ['', 'md:ml-6', 'md:ml-12']
@@ -97,23 +98,27 @@ function About() {
     return () => observers.forEach((obs) => obs.disconnect())
   }, [content])
 
-  if (loading) {
+  // Mientras carga o si falla, la sección conserva su fondo y su ancla.
+  if (loading || !content) {
     return (
-      <section id="sobre-mi" className="scroll-mt-20 bg-[#0b0b18] px-6 py-24">
-        <div className="mx-auto max-w-6xl text-center text-gray-400">
-          Cargando contenido...
-        </div>
+      <section id="sobre-mi" className="scroll-mt-20 bg-app-bg-alt px-6 py-24">
+        <StatusMessage
+          status={loading ? 'loading' : 'error'}
+          className="mx-auto max-w-6xl"
+        >
+          {loading
+            ? 'Cargando contenido...'
+            : 'No fue posible cargar esta sección.'}
+        </StatusMessage>
       </section>
     )
   }
-
-  if (!content) return null
 
   return (
     <section
       id="sobre-mi"
       ref={sectionRef}
-      className="relative scroll-mt-20 overflow-hidden bg-[#0b0b18] px-6 py-24 md:py-32"
+      className="relative scroll-mt-20 overflow-hidden bg-app-bg-alt px-6 py-24 md:py-32"
     >
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-violet-950/20 via-transparent to-transparent" />
 

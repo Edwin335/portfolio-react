@@ -1,75 +1,97 @@
-# React + TypeScript + Vite
+# Portafolio — edwin.dev
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portafolio personal con un panel administrativo para gestionar su contenido sin tocar código.
 
-Currently, two official plugins are available:
+- **Sitio público:** secciones Inicio, Conóceme, Proyectos, Habilidades y Contacto.
+- **Panel administrativo (`/admin`):** crear, editar y eliminar proyectos con imagen, y editar los textos, tarjetas, categorías de habilidades (con íconos) y métodos de contacto.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+| Capa | Tecnología |
+|---|---|
+| UI | React 19 + TypeScript |
+| Build | Vite |
+| Estilos | Tailwind CSS 4 |
+| Rutas | React Router 7 |
+| Backend | Supabase (base de datos, autenticación y almacenamiento) |
+| Iconos | lucide-react, react-icons |
+| Pruebas | Vitest + Testing Library |
+| CI | GitHub Actions (lint, pruebas y build) |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Requisitos
 
-## Expanding the ESLint configuration
+- Node.js 24 (la misma versión que usa el CI)
+- Un proyecto de Supabase configurado como se describe más abajo
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Instalación
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+cp .env.example .env.local   # luego completa los valores
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Variables de entorno
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Se definen en `.env.local` (no se sube al repositorio). Ver `.env.example`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Variable | Descripción |
+|---|---|
+| `VITE_SUPABASE_URL` | URL del proyecto de Supabase |
+| `VITE_SUPABASE_ANON_KEY` | Clave pública (anon) del proyecto |
+
+## Scripts
+
+| Comando | Descripción |
+|---|---|
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Verificación de tipos y build de producción en `dist/` |
+| `npm run preview` | Sirve el build localmente |
+| `npm run lint` | ESLint |
+| `npm test` | Ejecuta las pruebas una vez |
+| `npm run test:watch` | Pruebas en modo observación |
+
+## Estructura
 
 ```
+src/
+├── components/
+│   ├── admin/
+│   │   ├── content/     Formularios de contenido (Conóceme, Habilidades, Contacto)
+│   │   ├── dashboard/   Resumen del panel
+│   │   ├── layout/      Menú lateral y encabezados del panel
+│   │   └── projects/    Lista, tarjeta y formulario de proyectos
+│   ├── layout/          Navbar y Footer del sitio público
+│   ├── sections/        Secciones del sitio público
+│   ├── ui/              Componentes reutilizables (Button, Field, Input, Card, ...)
+│   └── ProtectedRoute.tsx
+├── context/             Sesión de usuario (AuthProvider)
+├── hooks/               useAuth, useAdminProjects
+├── lib/                 Cliente de Supabase y utilidades
+├── pages/               Login y Admin
+├── services/            Acceso a Supabase (datos, autenticación y archivos)
+├── types/               Tipos compartidos
+└── test/                Configuración de pruebas
+```
+
+**Regla principal:** los componentes no llaman a Supabase directamente; lo hacen a través de `services/`.
+
+## Supabase
+
+### Tablas
+
+- **`portfolio_content`**: una sola fila (`id = 1`) con los textos de Conóceme, Habilidades y Contacto. Las listas (tarjetas, categorías y métodos de contacto) se guardan en columnas `jsonb`.
+- **`projects`**: proyectos del portafolio. Solo los que tienen `is_published = true` se muestran en el sitio público.
+
+### Buckets de almacenamiento (públicos)
+
+| Bucket | Uso | Límite | Formatos |
+|---|---|---|---|
+| `project-images` | Imágenes de proyectos | 5 MB | PNG, JPG, WEBP |
+| `skill-icons` | Íconos de categorías de habilidades | 1 MB | PNG |
+
+### Seguridad
+
+- Las políticas RLS permiten **lectura pública** del contenido, de los proyectos publicados y de los archivos.
+- **Crear, editar y eliminar** está restringido al usuario administrador, tanto en las tablas como en los buckets.
+- El registro de nuevos usuarios está desactivado; el administrador se crea desde el panel de Supabase.
