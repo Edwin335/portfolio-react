@@ -5,6 +5,7 @@ import AboutForm from './AboutForm'
 import SkillsForm from './SkillsForm'
 import ContactForm from './ContactForm'
 import type { ContentTab } from '../../types/admin'
+import Card from '../ui/Card'
 
 function PortfolioContent() {
   const [activeTab, setActiveTab] = useState<ContentTab>('about')
@@ -16,7 +17,7 @@ function PortfolioContent() {
   ]
 
   return (
-    <section className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
+    <Card as="section" className="p-4 sm:p-6">
       <div className="mb-6">
         <h3 className="text-xl font-bold">Contenido del portafolio</h3>
         <p className="mt-1 text-sm text-gray-400">
@@ -51,7 +52,7 @@ function PortfolioContent() {
         {activeTab === 'skills' && <SkillsForm />}
         {activeTab === 'contact' && <ContactForm />}
       </div>
-    </section>
+    </Card>
   )
 }
 

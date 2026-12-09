@@ -10,6 +10,7 @@ import {
 
 import { getPortfolioContent } from '../../services/portfolioContentService'
 import type { SkillCategory } from '../../types/portfolioContent'
+import SectionHeader from '../ui/SectionHeader'
 
 const categoryIcons = [Globe, Code2, Database, Wrench, GitBranch]
 
@@ -59,19 +60,11 @@ function Skills() {
   return (
     <section id="habilidades" className="bg-app-bg-alt px-6 py-24">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-14 text-center">
-          <span className="text-sm font-semibold uppercase tracking-widest text-violet-400">
-            {content.eyebrow}
-          </span>
-
-          <h2 className="mt-3 text-4xl font-bold text-white">
-            {content.title}
-          </h2>
-
-          <p className="mt-4 text-gray-400">
-            {content.description}
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow={content.eyebrow}
+          title={content.title}
+          description={content.description}
+        />
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {content.categories.map((skill, index) => {

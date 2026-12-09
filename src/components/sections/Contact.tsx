@@ -4,6 +4,7 @@ import { Code2, Mail, Send } from 'lucide-react'
 
 import { getPortfolioContent } from '../../services/portfolioContentService'
 import type { ContactMethod } from '../../types/portfolioContent'
+import SectionHeader from '../ui/SectionHeader'
 
 function Contact() {
   const [content, setContent] = useState<{
@@ -51,19 +52,12 @@ function Contact() {
   return (
     <section id="contacto" className="bg-app-bg-deep px-6 py-24">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-14 text-center">
-          <span className="text-sm font-semibold uppercase tracking-widest text-violet-400">
-            {content.eyebrow}
-          </span>
-
-          <h2 className="mt-3 text-4xl font-bold text-white">
-            {content.title}
-          </h2>
-
-          <p className="mx-auto mt-4 max-w-2xl text-gray-400">
-            {content.description}
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow={content.eyebrow}
+          title={content.title}
+          description={content.description}
+          narrowDescription
+        />
 
         <div className="grid gap-5 md:grid-cols-3">
           {content.methods.map((method, index) => {

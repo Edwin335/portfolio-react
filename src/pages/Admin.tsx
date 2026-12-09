@@ -27,6 +27,7 @@ import {
 } from '../services/projectService'
 import ProjectForm from '../components/admin/ProjectForm'
 import PortfolioContent from '../components/admin/PortfolioContent'
+import Card from '../components/ui/Card'
 
 function Admin() {
   const navigate = useNavigate()
@@ -336,24 +337,24 @@ function Admin() {
         {/* Dashboard */}
         {activeSection === 'dashboard' && (
           <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 md:gap-6">
-            <article className="rounded-xl border border-white/10 bg-white/[0.03] p-5 sm:p-6">
+            <Card as="article" className="p-5 sm:p-6">
               <p className="text-sm text-gray-400">Total de proyectos</p>
               <p className="mt-3 text-4xl font-bold">{projects.length}</p>
-            </article>
+            </Card>
 
-            <article className="rounded-xl border border-white/10 bg-white/[0.03] p-5 sm:p-6">
+            <Card as="article" className="p-5 sm:p-6">
               <p className="text-sm text-gray-400">Proyectos publicados</p>
               <p className="mt-3 text-4xl font-bold">
                 {projects.filter((project) => project.is_published).length}
               </p>
-            </article>
+            </Card>
 
-            <article className="rounded-xl border border-white/10 bg-white/[0.03] p-5 sm:p-6">
+            <Card as="article" className="p-5 sm:p-6">
               <p className="text-sm text-gray-400">Estado del sistema</p>
               <p className="mt-3 text-xl font-semibold text-green-400">
                 En desarrollo
               </p>
-            </article>
+            </Card>
           </section>
         )}
 
@@ -377,7 +378,7 @@ function Admin() {
 
         {/* Projects */}
         {activeSection === 'proyectos' && (
-          <section className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
+          <Card as="section" className="p-4 sm:p-6">
             <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 className="text-xl font-bold">Mis proyectos</h3>
@@ -416,9 +417,10 @@ function Admin() {
             ) : (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {projects.map((project) => (
-                  <article
+                  <Card
+                    as="article"
                     key={project.id}
-                    className="min-w-0 rounded-xl border border-white/10 bg-white/[0.03] p-5"
+                    className="min-w-0 p-5"
                   >
                     <h4 className="break-words font-bold">{project.title}</h4>
 
@@ -471,11 +473,11 @@ function Admin() {
                         </button>
                       </div>
                     </div>
-                  </article>
+                  </Card>
                 ))}
               </div>
             )}
-          </section>
+          </Card>
         )}
       </main>
     </div>

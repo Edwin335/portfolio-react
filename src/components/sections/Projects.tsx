@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Code2, ExternalLink, FolderCode } from 'lucide-react'
 import type { Project } from '../../types/project'
 import { getPublishedProjects } from '../../services/projectService'
+import SectionHeader from '../ui/SectionHeader'
 
 function Projects() {
   const [projects, setProjects] = useState<Project[]>([])
@@ -27,19 +28,15 @@ function Projects() {
   return (
     <section id="proyectos" className="bg-app-bg px-6 py-24">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-14 text-center">
-          <span className="text-sm font-semibold uppercase tracking-widest text-violet-400">
-            Mi trabajo
-          </span>
-
-          <h2 className="mt-3 text-4xl font-bold text-white">
-            Mis <span className="text-violet-400">proyectos</span>
-          </h2>
-
-          <p className="mt-4 text-gray-400">
-            Algunos proyectos en los que he trabajado.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="Mi trabajo"
+          title={
+            <>
+              Mis <span className="text-violet-400">proyectos</span>
+            </>
+          }
+          description="Algunos proyectos en los que he trabajado."
+        />
 
         {loading ? (
           <p className="py-12 text-center text-gray-400">
