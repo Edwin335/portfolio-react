@@ -9,3 +9,9 @@
   --color-app-surface-alt: #101020;   /* Tarjeta y etiqueta del Hero */
   --color-app-surface-violet: #171329; /* Fondo de proyectos sin imagen */
 }
+
+/* Flotación de la tarjeta del Hero (clase animate-[float_6s_ease-in-out_infinite]) */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-18px); }
+}
