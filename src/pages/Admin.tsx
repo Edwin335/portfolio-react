@@ -12,8 +12,8 @@ import {
   FileText,
 } from 'lucide-react'
 
-import { supabase } from '../lib/supabase'
 import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../hooks/useAuth'
 import { useEffect, useState } from 'react'
 import type { Project } from '../types/project'
 import {
@@ -40,6 +40,7 @@ interface ProjectFormData {
 
 function Admin() {
   const navigate = useNavigate()
+  const { signOut } = useAuth()
 
   const [activeSection, setActiveSection] = useState<
     'dashboard' | 'proyectos' | 'contenido'
@@ -69,7 +70,12 @@ function Admin() {
   }, [])
 
   async function handleLogout() {
-    await supabase.auth.signOut()
+    try {
+      await signOut()
+    } catch (logoutError) {
+      console.error('No fue posible cerrar la sesión:', logoutError)
+    }
+
     navigate('/login')
   }
 

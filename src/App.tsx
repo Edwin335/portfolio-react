@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Outlet } from 'react-router-dom'
 
 import Navbar from './components/layout/Navbar'
 import Hero from './components/sections/Hero'
@@ -11,6 +11,7 @@ import Login from './pages/Login'
 import Admin from './pages/Admin'
 
 import ProtectedRoute from './components/ProtectedRoute'
+import AuthProvider from './context/AuthProvider'
 
 function Home() {
   return (
@@ -32,8 +33,25 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/admin" element={<ProtectedRoute> <Admin /> </ProtectedRoute>} />
+
+      {/* La sesión solo se gestiona en la zona administrativa */}
+      <Route
+        element={
+          <AuthProvider>
+            <Outlet />
+          </AuthProvider>
+        }
+      >
+        <Route path="/login" element={<Login />} />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute>
+              <Admin />
+            </ProtectedRoute>
+          }
+        />
+      </Route>
     </Routes>
   )
 }

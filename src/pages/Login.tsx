@@ -1,7 +1,7 @@
 
 import { useState } from 'react'
-import { supabase } from '../lib/supabase'
-import { useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
+import { useAuth } from '../hooks/useAuth'
 
 function Login() {
   const [email, setEmail] = useState('')
@@ -10,6 +10,7 @@ function Login() {
   const [loading, setLoading] = useState(false)
 
   const navigate = useNavigate()
+  const { session, loading: checkingSession, signIn } = useAuth()
 
   async function handleLogin(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -17,18 +18,19 @@ function Login() {
     setError('')
     setLoading(true)
 
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    })
-
-    if (error) {
-      setError('Correo electrónico o contraseña incorrectos.')
-    } else {
+    try {
+      await signIn(email, password)
       navigate('/admin')
+    } catch {
+      setError('Correo electrónico o contraseña incorrectos.')
+    } finally {
+      setLoading(false)
     }
+  }
 
-    setLoading(false)
+  // Si ya hay una sesión activa, ir directo al panel.
+  if (!checkingSession && session) {
+    return <Navigate to="/admin" replace />
   }
 
   return (
