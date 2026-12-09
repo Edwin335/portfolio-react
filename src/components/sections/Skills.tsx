@@ -11,6 +11,7 @@ import {
 import { getPortfolioContent } from '../../services/portfolioContentService'
 import type { SkillCategory } from '../../types/portfolioContent'
 import SectionHeader from '../ui/SectionHeader'
+import StatusMessage from '../ui/StatusMessage'
 
 const categoryIcons = [Globe, Code2, Database, Wrench, GitBranch]
 
@@ -45,17 +46,21 @@ function Skills() {
     loadContent()
   }, [])
 
-  if (loading) {
+  // Mientras carga o si falla, la sección conserva su fondo y su ancla.
+  if (loading || !content) {
     return (
       <section id="habilidades" className="bg-app-bg-alt px-6 py-24">
-        <div className="mx-auto max-w-6xl text-center text-gray-400">
-          Cargando habilidades...
-        </div>
+        <StatusMessage
+          status={loading ? 'loading' : 'error'}
+          className="mx-auto max-w-6xl"
+        >
+          {loading
+            ? 'Cargando habilidades...'
+            : 'No fue posible cargar las habilidades.'}
+        </StatusMessage>
       </section>
     )
   }
-
-  if (!content) return null
 
   return (
     <section id="habilidades" className="bg-app-bg-alt px-6 py-24">

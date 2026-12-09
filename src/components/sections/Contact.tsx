@@ -5,6 +5,7 @@ import { Code2, Mail, Send } from 'lucide-react'
 import { getPortfolioContent } from '../../services/portfolioContentService'
 import type { ContactMethod } from '../../types/portfolioContent'
 import SectionHeader from '../ui/SectionHeader'
+import StatusMessage from '../ui/StatusMessage'
 
 function Contact() {
   const [content, setContent] = useState<{
@@ -37,17 +38,21 @@ function Contact() {
     loadContent()
   }, [])
 
-  if (loading) {
+  // Mientras carga o si falla, la sección conserva su fondo y su ancla.
+  if (loading || !content) {
     return (
       <section id="contacto" className="bg-app-bg-deep px-6 py-24">
-        <div className="mx-auto max-w-5xl text-center text-gray-400">
-          Cargando contacto...
-        </div>
+        <StatusMessage
+          status={loading ? 'loading' : 'error'}
+          className="mx-auto max-w-5xl"
+        >
+          {loading
+            ? 'Cargando contacto...'
+            : 'No fue posible cargar la información de contacto.'}
+        </StatusMessage>
       </section>
     )
   }
-
-  if (!content) return null
 
   return (
     <section id="contacto" className="bg-app-bg-deep px-6 py-24">

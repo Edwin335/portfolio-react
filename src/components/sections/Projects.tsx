@@ -4,6 +4,7 @@ import { Code2, ExternalLink, FolderCode } from 'lucide-react'
 import type { Project } from '../../types/project'
 import { getPublishedProjects } from '../../services/projectService'
 import SectionHeader from '../ui/SectionHeader'
+import StatusMessage from '../ui/StatusMessage'
 
 function Projects() {
   const [projects, setProjects] = useState<Project[]>([])
@@ -39,13 +40,13 @@ function Projects() {
         />
 
         {loading ? (
-          <p className="py-12 text-center text-gray-400">
+          <StatusMessage status="loading" className="py-12">
             Cargando proyectos...
-          </p>
+          </StatusMessage>
         ) : error ? (
-          <p className="py-12 text-center text-red-400">
+          <StatusMessage status="error" className="py-12">
             {error}
-          </p>
+          </StatusMessage>
         ) : projects.length === 0 ? (
           <p className="py-12 text-center text-gray-400">
             Próximamente encontrarás aquí mis proyectos.
