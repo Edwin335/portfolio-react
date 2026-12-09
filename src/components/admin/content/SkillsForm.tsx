@@ -1,7 +1,7 @@
-
 import { useEffect, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
-import { Plus, Trash2, Save, X, ImagePlus } from 'lucide-react'
+import { Plus, Save } from 'lucide-react'
+
 import {
   getPortfolioContent,
   updatePortfolioContent,
@@ -9,13 +9,23 @@ import {
 import {
   deleteSkillIcons,
   uploadSkillIcon,
+  validateSkillIcon,
 } from '../../../services/skillIconService'
+import {
+  clearCategoryIcon,
+  cleanCategories,
+  createEmptyCategory,
+  getUnusedIconPaths,
+  setCategoryIcon,
+} from '../../../lib/skillCategories'
 import type { SkillCategory } from '../../../types/portfolioContent'
 import Button from '../../ui/Button'
 import Field from '../../ui/Field'
 import Input from '../../ui/Input'
-import Label from '../../ui/Label'
 import Textarea from '../../ui/Textarea'
+import SkillCategoryEditor from './SkillCategoryEditor'
+
+type CategoryUpdater = (category: SkillCategory) => SkillCategory
 
 function SkillsForm() {
   const [eyebrow, setEyebrow] = useState('')
@@ -50,92 +60,41 @@ function SkillsForm() {
     loadContent()
   }, [])
 
-  function updateCategory(index: number, value: string) {
+  function updateCategoryAt(index: number, updater: CategoryUpdater) {
     setCategories((current) =>
-      current.map((category, i) =>
-        i === index ? { ...category, category: value } : category
-      )
+      current.map((category, i) => (i === index ? updater(category) : category)),
+    )
+  }
+
+  function updateCategoryById(categoryId: string, updater: CategoryUpdater) {
+    setCategories((current) =>
+      current.map((category) =>
+        category.id === categoryId ? updater(category) : category,
+      ),
     )
   }
 
   function addCategory() {
-    setCategories((current) => [
-      ...current,
-      {
-        id: crypto.randomUUID(),
-        category: '',
-        technologies: [],
-      },
-    ])
+    setCategories((current) => [...current, createEmptyCategory()])
   }
 
   function removeCategory(index: number) {
     setCategories((current) => current.filter((_, i) => i !== index))
   }
 
-  function addTechnology(index: number) {
-    setCategories((current) =>
-      current.map((category, i) =>
-        i === index
-          ? { ...category, technologies: [...category.technologies, ''] }
-          : category
-      )
-    )
-  }
-
-  function updateTechnology(
-    categoryIndex: number,
-    technologyIndex: number,
-    value: string
-  ) {
-    setCategories((current) =>
-      current.map((category, i) =>
-        i === categoryIndex
-          ? {
-              ...category,
-              technologies: category.technologies.map((technology, j) =>
-                j === technologyIndex ? value : technology
-              ),
-            }
-          : category
-      )
-    )
-  }
-
-  function removeTechnology(
-    categoryIndex: number,
-    technologyIndex: number
-  ) {
-    setCategories((current) =>
-      current.map((category, i) =>
-        i === categoryIndex
-          ? {
-              ...category,
-              technologies: category.technologies.filter(
-                (_, j) => j !== technologyIndex
-              ),
-            }
-          : category
-      )
-    )
-  }
-
   async function handleIconUpload(
     categoryId: string,
-    event: ChangeEvent<HTMLInputElement>
+    event: ChangeEvent<HTMLInputElement>,
   ) {
     const file = event.target.files?.[0]
     event.target.value = ''
 
     if (!file) return
 
-    if (file.type !== 'image/png') {
-      setError('El ícono debe estar en formato PNG.')
-      return
-    }
+    const validationError = validateSkillIcon(file)
 
-    if (file.size > 1024 * 1024) {
-      setError('El ícono no puede superar 1 MB.')
+    if (validationError) {
+      setError(validationError)
       return
     }
 
@@ -144,34 +103,16 @@ function SkillsForm() {
     setUploadingCategory(categoryId)
 
     try {
-      const { path, publicUrl } = await uploadSkillIcon(categoryId, file)
+      const uploadedIcon = await uploadSkillIcon(categoryId, file)
 
-      setCategories((current) =>
-        current.map((category) =>
-          category.id === categoryId
-            ? {
-                ...category,
-                icon_url: publicUrl,
-                icon_path: path,
-              }
-            : category
-        )
+      updateCategoryById(categoryId, (category) =>
+        setCategoryIcon(category, uploadedIcon),
       )
     } catch {
       setError('No fue posible subir el ícono. Inténtalo nuevamente.')
     } finally {
       setUploadingCategory(null)
     }
-  }
-
-  function removeIcon(categoryId: string) {
-    setCategories((current) =>
-      current.map((category) =>
-        category.id === categoryId
-          ? { ...category, icon_url: undefined, icon_path: undefined }
-          : category
-      )
-    )
   }
 
   async function handleSave(event: FormEvent<HTMLFormElement>) {
@@ -181,42 +122,26 @@ function SkillsForm() {
     setSuccess(false)
 
     try {
-      const cleanCategories = categories.map((category) => ({
-        ...category,
-        category: category.category.trim(),
-        technologies: category.technologies
-          .map((technology) => technology.trim())
-          .filter(Boolean),
-      }))
+      const cleanedCategories = cleanCategories(categories)
 
       await updatePortfolioContent({
         skills_eyebrow: eyebrow,
         skills_title: title,
         skills_description: description,
-        skills_categories: cleanCategories,
+        skills_categories: cleanedCategories,
       })
 
-      const currentPaths = new Set(
-        cleanCategories
-          .map((category) => category.icon_path)
-          .filter((path): path is string => Boolean(path))
-      )
-
-      const pathsToDelete = originalCategories
-        .map((category) => category.icon_path)
-        .filter(
-            (path): path is string =>
-            typeof path === 'string' && !currentPaths.has(path)
-        )
-
+      // Borrar del almacenamiento los íconos que ya no se usan.
       try {
-        await deleteSkillIcons(pathsToDelete)
+        await deleteSkillIcons(
+          getUnusedIconPaths(originalCategories, cleanedCategories),
+        )
       } catch (deleteError) {
         console.error('No se pudieron limpiar algunos íconos:', deleteError)
       }
 
-      setCategories(cleanCategories)
-      setOriginalCategories(cleanCategories)
+      setCategories(cleanedCategories)
+      setOriginalCategories(cleanedCategories)
       setSuccess(true)
     } catch {
       setError('No fue posible guardar las habilidades.')
@@ -285,138 +210,17 @@ function SkillsForm() {
         </div>
 
         {categories.map((category, categoryIndex) => (
-          <div
+          <SkillCategoryEditor
             key={category.id}
-            className="space-y-4 rounded-xl border border-white/10 bg-white/[0.02] p-4"
-          >
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-sm font-semibold text-gray-300">
-                Categoría {categoryIndex + 1}
-              </span>
-
-              <button
-                type="button"
-                onClick={() => removeCategory(categoryIndex)}
-                aria-label={`Eliminar categoría ${categoryIndex + 1}`}
-                className="rounded-lg p-2 text-gray-400 transition hover:bg-red-500/10 hover:text-red-400"
-              >
-                <Trash2 size={17} />
-              </button>
-            </div>
-
-            <Field label="Nombre de la categoría">
-              <Input
-                value={category.category}
-                onChange={(e) =>
-                  updateCategory(categoryIndex, e.target.value)
-                }
-                placeholder="Ej. Frontend"
-                required
-              />
-            </Field>
-
-            <div>
-              <Label>Ícono de la categoría</Label>
-
-              <div className="flex flex-wrap items-center gap-4">
-                <div className="flex size-20 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]">
-                  {category.icon_url ? (
-                    <img
-                      src={category.icon_url}
-                      alt={`Ícono de ${category.category || 'categoría'}`}
-                      className="size-12 object-contain"
-                    />
-                  ) : (
-                    <ImagePlus size={28} className="text-gray-500" />
-                  )}
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-violet-500/30 px-3 py-2 text-sm text-violet-300 transition hover:bg-violet-500/10">
-                    <ImagePlus size={16} />
-                    {uploadingCategory === category.id
-                      ? 'Subiendo...'
-                      : category.icon_url
-                        ? 'Cambiar ícono'
-                        : 'Subir PNG'}
-                    <input
-                      type="file"
-                      accept="image/png"
-                      className="hidden"
-                      disabled={uploadingCategory !== null || saving}
-                      onChange={(e) => handleIconUpload(category.id, e)}
-                    />
-                  </label>
-
-                  {category.icon_url && (
-                    <button
-                      type="button"
-                      onClick={() => removeIcon(category.id)}
-                      disabled={saving || uploadingCategory !== null}
-                      className="rounded-lg border border-red-500/20 px-3 py-2 text-sm text-red-400 transition hover:bg-red-500/10"
-                    >
-                      Quitar ícono
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              <p className="mt-2 text-xs text-gray-500">
-                PNG, máximo 1 MB. Recomendado: 256 × 256 píxeles, fondo transparente.
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <Label>Tecnologías</Label>
-
-                <button
-                  type="button"
-                  onClick={() => addTechnology(categoryIndex)}
-                  className="flex items-center gap-1 text-xs text-violet-300 hover:text-violet-200"
-                >
-                  <Plus size={15} />
-                  Agregar
-                </button>
-              </div>
-
-              {category.technologies.map((technology, technologyIndex) => (
-                <div
-                  key={`${category.id}-${technologyIndex}`}
-                  className="flex items-center gap-2"
-                >
-                  <Input
-                    value={technology}
-                    onChange={(e) =>
-                      updateTechnology(
-                        categoryIndex,
-                        technologyIndex,
-                        e.target.value
-                      )
-                    }
-                    placeholder="Ej. JavaScript"
-                  />
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      removeTechnology(categoryIndex, technologyIndex)
-                    }
-                    aria-label="Eliminar tecnología"
-                    className="shrink-0 rounded-lg p-2 text-gray-400 transition hover:bg-red-500/10 hover:text-red-400"
-                  >
-                    <X size={18} />
-                  </button>
-                </div>
-              ))}
-
-              {category.technologies.length === 0 && (
-                <p className="text-xs text-gray-500">
-                  Todavía no hay tecnologías en esta categoría.
-                </p>
-              )}
-            </div>
-          </div>
+            category={category}
+            index={categoryIndex}
+            uploading={uploadingCategory === category.id}
+            iconActionsDisabled={uploadingCategory !== null || saving}
+            onChange={(updater) => updateCategoryAt(categoryIndex, updater)}
+            onRemove={() => removeCategory(categoryIndex)}
+            onIconUpload={(e) => handleIconUpload(category.id, e)}
+            onIconRemove={() => updateCategoryById(category.id, clearCategoryIcon)}
+          />
         ))}
       </div>
 
