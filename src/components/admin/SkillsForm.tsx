@@ -11,6 +11,11 @@ import {
   uploadSkillIcon,
 } from '../../services/skillIconService'
 import type { SkillCategory } from '../../types/portfolioContent'
+import Button from '../ui/Button'
+import Field from '../ui/Field'
+import Input from '../ui/Input'
+import Label from '../ui/Label'
+import Textarea from '../ui/Textarea'
 
 function SkillsForm() {
   const [eyebrow, setEyebrow] = useState('')
@@ -228,11 +233,6 @@ function SkillsForm() {
     return <p className="py-8 text-center text-red-400">{error}</p>
   }
 
-  const inputClass =
-    'w-full rounded-lg border border-white/10 bg-app-surface px-4 py-3 text-sm text-white outline-none transition focus:border-violet-500'
-
-  const labelClass = 'mb-2 block text-sm font-medium text-gray-300'
-
   return (
     <form onSubmit={handleSave} className="space-y-6">
       <div>
@@ -243,37 +243,31 @@ function SkillsForm() {
       </div>
 
       <div className="grid gap-5 md:grid-cols-2">
-        <div>
-          <label className={labelClass}>Texto superior</label>
-          <input
-            className={inputClass}
+        <Field label="Texto superior">
+          <Input
             value={eyebrow}
             onChange={(e) => setEyebrow(e.target.value)}
             required
           />
-        </div>
+        </Field>
 
-        <div>
-          <label className={labelClass}>Título principal</label>
-          <input
-            className={inputClass}
+        <Field label="Título principal">
+          <Input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             required
           />
-        </div>
+        </Field>
       </div>
 
-      <div>
-        <label className={labelClass}>Descripción</label>
-        <textarea
-          className={inputClass}
+      <Field label="Descripción">
+        <Textarea
           rows={3}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           required
         />
-      </div>
+      </Field>
 
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -284,14 +278,10 @@ function SkillsForm() {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={addCategory}
-            className="flex items-center gap-2 rounded-lg border border-violet-500/30 px-3 py-2 text-sm text-violet-300 transition hover:bg-violet-500/10"
-          >
+          <Button variant="outline" size="sm" onClick={addCategory}>
             <Plus size={16} />
             Agregar categoría
-          </button>
+          </Button>
         </div>
 
         {categories.map((category, categoryIndex) => (
@@ -314,10 +304,8 @@ function SkillsForm() {
               </button>
             </div>
 
-            <div>
-              <label className={labelClass}>Nombre de la categoría</label>
-              <input
-                className={inputClass}
+            <Field label="Nombre de la categoría">
+              <Input
                 value={category.category}
                 onChange={(e) =>
                   updateCategory(categoryIndex, e.target.value)
@@ -325,10 +313,10 @@ function SkillsForm() {
                 placeholder="Ej. Frontend"
                 required
               />
-            </div>
+            </Field>
 
             <div>
-              <label className={labelClass}>Ícono de la categoría</label>
+              <Label>Ícono de la categoría</Label>
 
               <div className="flex flex-wrap items-center gap-4">
                 <div className="flex size-20 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]">
@@ -380,7 +368,7 @@ function SkillsForm() {
 
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <label className={labelClass}>Tecnologías</label>
+                <Label>Tecnologías</Label>
 
                 <button
                   type="button"
@@ -397,8 +385,7 @@ function SkillsForm() {
                   key={`${category.id}-${technologyIndex}`}
                   className="flex items-center gap-2"
                 >
-                  <input
-                    className={inputClass}
+                  <Input
                     value={technology}
                     onChange={(e) =>
                       updateTechnology(
@@ -442,14 +429,10 @@ function SkillsForm() {
       )}
 
       <div className="flex justify-end border-t border-white/10 pt-5">
-        <button
-          type="submit"
-          disabled={saving || uploadingCategory !== null}
-          className="flex items-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-sm font-semibold transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-50"
-        >
+        <Button type="submit" disabled={saving || uploadingCategory !== null}>
           <Save size={17} />
           {saving ? 'Guardando...' : 'Guardar cambios'}
-        </button>
+        </Button>
       </div>
     </form>
   )

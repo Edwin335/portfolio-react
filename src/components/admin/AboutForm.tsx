@@ -6,6 +6,10 @@ import {
   updatePortfolioContent,
 } from '../../services/portfolioContentService'
 import type { AboutCard } from '../../types/portfolioContent'
+import Button from '../ui/Button'
+import Field from '../ui/Field'
+import Input from '../ui/Input'
+import Textarea from '../ui/Textarea'
 
 function AboutForm() {
   const [eyebrow, setEyebrow] = useState('')
@@ -100,11 +104,6 @@ function AboutForm() {
     return <p className="py-8 text-center text-red-400">{error}</p>
   }
 
-  const inputClass =
-    'w-full rounded-lg border border-white/10 bg-app-surface px-4 py-3 text-sm text-white outline-none transition focus:border-violet-500'
-
-  const labelClass = 'mb-2 block text-sm font-medium text-gray-300'
-
   return (
     <form onSubmit={handleSave} className="space-y-6">
       <div>
@@ -115,58 +114,48 @@ function AboutForm() {
       </div>
 
       <div className="grid gap-5 md:grid-cols-2">
-        <div>
-          <label className={labelClass}>Texto superior</label>
-          <input
-            className={inputClass}
+        <Field label="Texto superior">
+          <Input
             value={eyebrow}
             onChange={(e) => setEyebrow(e.target.value)}
             required
           />
-        </div>
+        </Field>
 
-        <div>
-          <label className={labelClass}>Título principal</label>
-          <input
-            className={inputClass}
+        <Field label="Título principal">
+          <Input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             required
           />
-        </div>
+        </Field>
       </div>
 
-      <div>
-        <label className={labelClass}>Subtítulo</label>
-        <input
-          className={inputClass}
+      <Field label="Subtítulo">
+        <Input
           value={subtitle}
           onChange={(e) => setSubtitle(e.target.value)}
           required
         />
-      </div>
+      </Field>
 
-      <div>
-        <label className={labelClass}>Descripción principal</label>
-        <textarea
-          className={inputClass}
+      <Field label="Descripción principal">
+        <Textarea
           rows={4}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           required
         />
-      </div>
+      </Field>
 
-      <div>
-        <label className={labelClass}>Descripción secundaria</label>
-        <textarea
-          className={inputClass}
+      <Field label="Descripción secundaria">
+        <Textarea
           rows={4}
           value={secondaryDescription}
           onChange={(e) => setSecondaryDescription(e.target.value)}
           required
         />
-      </div>
+      </Field>
 
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -177,14 +166,10 @@ function AboutForm() {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={addCard}
-            className="flex items-center gap-2 rounded-lg border border-violet-500/30 px-3 py-2 text-sm text-violet-300 transition hover:bg-violet-500/10"
-          >
+          <Button variant="outline" size="sm" onClick={addCard}>
             <Plus size={16} />
             Agregar tarjeta
-          </button>
+          </Button>
         </div>
 
         {cards.map((card, index) => (
@@ -207,22 +192,18 @@ function AboutForm() {
               </button>
             </div>
 
-            <div>
-              <label className={labelClass}>Título</label>
-              <input
-                className={inputClass}
+            <Field label="Título">
+              <Input
                 value={card.title}
                 onChange={(e) =>
                   updateCard(index, 'title', e.target.value)
                 }
                 required
               />
-            </div>
+            </Field>
 
-            <div>
-              <label className={labelClass}>Descripción</label>
-              <textarea
-                className={inputClass}
+            <Field label="Descripción">
+              <Textarea
                 rows={2}
                 value={card.description}
                 onChange={(e) =>
@@ -230,7 +211,7 @@ function AboutForm() {
                 }
                 required
               />
-            </div>
+            </Field>
           </div>
         ))}
       </div>
@@ -246,14 +227,10 @@ function AboutForm() {
       )}
 
       <div className="flex justify-end border-t border-white/10 pt-5">
-        <button
-          type="submit"
-          disabled={saving}
-          className="flex items-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-sm font-semibold transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-50"
-        >
+        <Button type="submit" disabled={saving}>
           <Save size={17} />
           {saving ? 'Guardando...' : 'Guardar cambios'}
-        </button>
+        </Button>
       </div>
     </form>
   )

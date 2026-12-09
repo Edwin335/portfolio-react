@@ -2,6 +2,9 @@
 import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
+import Button from '../components/ui/Button'
+import Field from '../components/ui/Field'
+import Input from '../components/ui/Input'
 
 function Login() {
   const [email, setEmail] = useState('')
@@ -45,35 +48,27 @@ function Login() {
         </p>
 
         <form onSubmit={handleLogin} className="mt-8 space-y-5">
-          <div>
-            <label className="mb-2 block text-sm text-gray-300">
-              Correo electrónico
-            </label>
-
-            <input
+          <Field label="Correo electrónico" variant="auth">
+            <Input
+              variant="auth"
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="correo@ejemplo.com"
               required
-              className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white outline-none focus:border-violet-500"
             />
-          </div>
+          </Field>
 
-          <div>
-            <label className="mb-2 block text-sm text-gray-300">
-              Contraseña
-            </label>
-
-            <input
+          <Field label="Contraseña" variant="auth">
+            <Input
+              variant="auth"
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="Tu contraseña"
               required
-              className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white outline-none focus:border-violet-500"
             />
-          </div>
+          </Field>
 
           {error && (
             <p className="text-sm text-red-400" role="alert">
@@ -81,13 +76,9 @@ function Login() {
             </p>
           )}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-lg bg-violet-600 py-3 font-semibold text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-50"
-          >
+          <Button type="submit" size="block" disabled={loading}>
             {loading ? 'Iniciando sesión...' : 'Iniciar sesión'}
-          </button>
+          </Button>
         </form>
       </section>
     </main>

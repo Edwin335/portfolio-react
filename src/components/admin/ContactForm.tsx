@@ -7,6 +7,10 @@ import {
   updatePortfolioContent,
 } from '../../services/portfolioContentService'
 import type { ContactMethod } from '../../types/portfolioContent'
+import Button from '../ui/Button'
+import Field from '../ui/Field'
+import Input from '../ui/Input'
+import Textarea from '../ui/Textarea'
 
 function ContactForm() {
   const [eyebrow, setEyebrow] = useState('')
@@ -108,11 +112,6 @@ function ContactForm() {
     return <p className="py-8 text-center text-red-400">{error}</p>
   }
 
-  const inputClass =
-    'w-full rounded-lg border border-white/10 bg-app-surface px-4 py-3 text-sm text-white outline-none transition focus:border-violet-500'
-
-  const labelClass = 'mb-2 block text-sm font-medium text-gray-300'
-
   return (
     <form onSubmit={handleSave} className="space-y-6">
       <div>
@@ -123,37 +122,31 @@ function ContactForm() {
       </div>
 
       <div className="grid gap-5 md:grid-cols-2">
-        <div>
-          <label className={labelClass}>Texto superior</label>
-          <input
-            className={inputClass}
+        <Field label="Texto superior">
+          <Input
             value={eyebrow}
             onChange={(e) => setEyebrow(e.target.value)}
             required
           />
-        </div>
+        </Field>
 
-        <div>
-          <label className={labelClass}>Título principal</label>
-          <input
-            className={inputClass}
+        <Field label="Título principal">
+          <Input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             required
           />
-        </div>
+        </Field>
       </div>
 
-      <div>
-        <label className={labelClass}>Descripción</label>
-        <textarea
-          className={inputClass}
+      <Field label="Descripción">
+        <Textarea
           rows={3}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           required
         />
-      </div>
+      </Field>
 
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -164,14 +157,10 @@ function ContactForm() {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={addMethod}
-            className="flex items-center gap-2 rounded-lg border border-violet-500/30 px-3 py-2 text-sm text-violet-300 transition hover:bg-violet-500/10"
-          >
+          <Button variant="outline" size="sm" onClick={addMethod}>
             <Plus size={16} />
             Agregar contacto
-          </button>
+          </Button>
         </div>
 
         {methods.map((method, index) => (
@@ -195,10 +184,8 @@ function ContactForm() {
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
-              <div>
-                <label className={labelClass}>Nombre</label>
-                <input
-                  className={inputClass}
+              <Field label="Nombre">
+                <Input
                   value={method.name}
                   onChange={(e) =>
                     updateMethod(index, 'name', e.target.value)
@@ -206,12 +193,10 @@ function ContactForm() {
                   placeholder="Ej. LinkedIn"
                   required
                 />
-              </div>
+              </Field>
 
-              <div>
-                <label className={labelClass}>Texto visible</label>
-                <input
-                  className={inputClass}
+              <Field label="Texto visible">
+                <Input
                   value={method.value}
                   onChange={(e) =>
                     updateMethod(index, 'value', e.target.value)
@@ -219,13 +204,11 @@ function ContactForm() {
                   placeholder="Ej. Conectemos profesionalmente"
                   required
                 />
-              </div>
+              </Field>
             </div>
 
-            <div>
-              <label className={labelClass}>Enlace o dirección</label>
-              <input
-                className={inputClass}
+            <Field label="Enlace o dirección">
+              <Input
                 value={method.href}
                 onChange={(e) =>
                   updateMethod(index, 'href', e.target.value)
@@ -233,7 +216,7 @@ function ContactForm() {
                 placeholder="mailto:correo@ejemplo.com o https://..."
                 required
               />
-            </div>
+            </Field>
           </div>
         ))}
 
@@ -253,14 +236,10 @@ function ContactForm() {
       )}
 
       <div className="flex justify-end border-t border-white/10 pt-5">
-        <button
-          type="submit"
-          disabled={saving}
-          className="flex items-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-sm font-semibold transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-50"
-        >
+        <Button type="submit" disabled={saving}>
           <Save size={17} />
           {saving ? 'Guardando...' : 'Guardar cambios'}
-        </button>
+        </Button>
       </div>
     </form>
   )

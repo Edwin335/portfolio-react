@@ -1,6 +1,11 @@
 
 import { useEffect, useState, useMemo, type FormEvent, type ChangeEvent } from 'react'
 import type { Project, ProjectFormData } from '../../types/project'
+import Button from '../ui/Button'
+import Field from '../ui/Field'
+import Input from '../ui/Input'
+import Select from '../ui/Select'
+import Textarea from '../ui/Textarea'
 
 interface ProjectFormProps {
   onCancel: () => void
@@ -110,12 +115,6 @@ export default function ProjectForm({
     }
   }
 
-  const inputClass =
-    'w-full rounded-lg border border-white/10 bg-app-bg px-4 py-3 text-white outline-none transition focus:border-violet-500'
-
-  const labelClass =
-    'mb-2 block text-sm font-medium text-gray-300'
-
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-3 sm:items-center sm:p-4">
       <form
@@ -126,87 +125,64 @@ export default function ProjectForm({
           {initialProject ? 'Editar proyecto' : 'Nuevo proyecto'}
         </h3>
 
-        <div>
-          <label htmlFor="title" className={labelClass}>
-            Título
-          </label>
-          <input
-            id="title"
+        <Field label="Título" id="title" variant="modal">
+          <Input
+            variant="modal"
             type="text"
             placeholder="Nombre del proyecto"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
             required
-            className={inputClass}
           />
-        </div>
+        </Field>
 
-        <div>
-          <label htmlFor="description" className={labelClass}>
-            Descripción
-          </label>
-          <textarea
-            id="description"
+        <Field label="Descripción" id="description" variant="modal">
+          <Textarea
+            variant="modal"
             placeholder="Describe tu proyecto"
             value={description}
             onChange={(event) => setDescription(event.target.value)}
             required
             rows={4}
-            className={`${inputClass} resize-y`}
+            className="resize-y"
           />
-        </div>
+        </Field>
 
-        <div>
-          <label htmlFor="technologies" className={labelClass}>
-            Tecnologías
-          </label>
-          <input
-            id="technologies"
+        <Field label="Tecnologías" id="technologies" variant="modal">
+          <Input
+            variant="modal"
             type="text"
             placeholder="React, TypeScript, Supabase"
             value={technologies}
             onChange={(event) => setTechnologies(event.target.value)}
             required
-            className={inputClass}
           />
           <p className="mt-1 text-xs text-gray-500">
             Separa las tecnologías con comas.
           </p>
-        </div>
+        </Field>
 
-        <div>
-          <label htmlFor="github_url" className={labelClass}>
-            URL de GitHub
-          </label>
-          <input
-            id="github_url"
+        <Field label="URL de GitHub" id="github_url" variant="modal">
+          <Input
+            variant="modal"
             type="url"
             placeholder="https://github.com/usuario/proyecto"
             value={githubUrl}
             onChange={(event) => setGithubUrl(event.target.value)}
-            className={inputClass}
           />
-        </div>
+        </Field>
 
-        <div>
-          <label htmlFor="demo_url" className={labelClass}>
-            URL de demostración
-          </label>
-          <input
-            id="demo_url"
+        <Field label="URL de demostración" id="demo_url" variant="modal">
+          <Input
+            variant="modal"
             type="url"
             placeholder="https://mi-proyecto.com"
             value={demoUrl}
             onChange={(event) => setDemoUrl(event.target.value)}
-            className={inputClass}
           />
-        </div>
+        </Field>
 
-        <div>
-          <label htmlFor="project_image" className={labelClass}>
-            Imagen del proyecto
-          </label>
-
+        <Field label="Imagen del proyecto" id="project_image" variant="modal">
           <input
             id="project_image"
             type="file"
@@ -236,22 +212,18 @@ export default function ProjectForm({
               </button>
             </div>
           )}
-        </div>
+        </Field>
 
-        <div>
-          <label htmlFor="is_published" className={labelClass}>
-            Estado
-          </label>
-          <select
-            id="is_published"
+        <Field label="Estado" id="is_published" variant="modal">
+          <Select
+            variant="modal"
             value={isPublished}
             onChange={(event) => setIsPublished(event.target.value)}
-            className={inputClass}
           >
             <option value="false">Borrador</option>
             <option value="true">Publicado</option>
-          </select>
-        </div>
+          </Select>
+        </Field>
 
         {error && (
           <p className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400">
@@ -260,26 +232,22 @@ export default function ProjectForm({
         )}
 
         <div className="flex flex-col-reverse gap-3 pt-3 sm:flex-row sm:justify-end">
-          <button
-            type="button"
+          <Button
+            variant="secondary"
+            size="md"
             onClick={onCancel}
             disabled={loading}
-            className="rounded-lg border border-white/10 px-5 py-2.5 text-sm font-medium text-gray-300 transition hover:bg-white/5 disabled:opacity-50"
           >
             Cancelar
-          </button>
+          </Button>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="rounded-lg bg-violet-600 px-5 py-2.5 text-sm font-semibold transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-50"
-          >
+          <Button type="submit" size="md" disabled={loading}>
             {loading
               ? 'Guardando...'
               : initialProject
                 ? 'Guardar cambios'
                 : 'Guardar proyecto'}
-          </button>
+          </Button>
         </div>
       </form>
     </div>
