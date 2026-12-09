@@ -33,7 +33,7 @@ function Hero() {
     <section
       id="inicio"
       ref={sectionRef}
-      className="relative flex min-h-screen items-center overflow-hidden bg-[#080814] px-6 pt-24"
+      className="relative flex min-h-screen items-center overflow-hidden bg-app-bg px-6 pt-24"
     >
       {/* Glow de fondo */}
       <div
@@ -146,7 +146,7 @@ function Hero() {
           <div className="absolute h-72 w-72 animate-[spin_18s_linear_infinite] rounded-full border border-violet-500/20 md:h-96 md:w-96" />
           <div className="absolute h-72 w-72 rounded-full border border-violet-500/10 shadow-[0_0_120px_rgba(139,92,246,0.22)] md:h-96 md:w-96" />
 
-          <div className="relative flex h-64 w-64 animate-[float_6s_ease-in-out_infinite] items-center justify-center rounded-3xl border border-violet-500/30 bg-gradient-to-br from-violet-950/90 to-[#101020] shadow-2xl shadow-violet-900/40 backdrop-blur-sm md:h-80 md:w-80">
+          <div className="relative flex h-64 w-64 animate-[float_6s_ease-in-out_infinite] items-center justify-center rounded-3xl border border-violet-500/30 bg-gradient-to-br from-violet-950/90 to-app-surface-alt shadow-2xl shadow-violet-900/40 backdrop-blur-sm md:h-80 md:w-80">
             <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-violet-500/10 to-transparent" />
             <Code2
               size={110}
@@ -155,7 +155,7 @@ function Hero() {
           </div>
 
           <span
-            className={`absolute -bottom-5 rounded-full border border-violet-500/30 bg-[#101020]/90 px-5 py-2.5 text-sm text-violet-300 backdrop-blur-md transition-all duration-1000 delay-1000 ${
+            className={`absolute -bottom-5 rounded-full border border-violet-500/30 bg-app-surface-alt/90 px-5 py-2.5 text-sm text-violet-300 backdrop-blur-md transition-all duration-1000 delay-1000 ${
               mounted
                 ? 'translate-y-0 opacity-100'
                 : 'translate-y-6 opacity-0'

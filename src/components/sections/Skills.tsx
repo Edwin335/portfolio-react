@@ -46,7 +46,7 @@ function Skills() {
 
   if (loading) {
     return (
-      <section id="habilidades" className="bg-[#0b0b18] px-6 py-24">
+      <section id="habilidades" className="bg-app-bg-alt px-6 py-24">
         <div className="mx-auto max-w-6xl text-center text-gray-400">
           Cargando habilidades...
         </div>
@@ -57,7 +57,7 @@ function Skills() {
   if (!content) return null
 
   return (
-    <section id="habilidades" className="bg-[#0b0b18] px-6 py-24">
+    <section id="habilidades" className="bg-app-bg-alt px-6 py-24">
       <div className="mx-auto max-w-6xl">
         <div className="mb-14 text-center">
           <span className="text-sm font-semibold uppercase tracking-widest text-violet-400">

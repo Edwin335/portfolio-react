@@ -229,7 +229,7 @@ function SkillsForm() {
   }
 
   const inputClass =
-    'w-full rounded-lg border border-white/10 bg-[#10101f] px-4 py-3 text-sm text-white outline-none transition focus:border-violet-500'
+    'w-full rounded-lg border border-white/10 bg-app-surface px-4 py-3 text-sm text-white outline-none transition focus:border-violet-500'
 
   const labelClass = 'mb-2 block text-sm font-medium text-gray-300'
 

@@ -99,7 +99,7 @@ function About() {
 
   if (loading) {
     return (
-      <section id="sobre-mi" className="scroll-mt-20 bg-[#0b0b18] px-6 py-24">
+      <section id="sobre-mi" className="scroll-mt-20 bg-app-bg-alt px-6 py-24">
         <div className="mx-auto max-w-6xl text-center text-gray-400">
           Cargando contenido...
         </div>
@@ -113,7 +113,7 @@ function About() {
     <section
       id="sobre-mi"
       ref={sectionRef}
-      className="relative scroll-mt-20 overflow-hidden bg-[#0b0b18] px-6 py-24 md:py-32"
+      className="relative scroll-mt-20 overflow-hidden bg-app-bg-alt px-6 py-24 md:py-32"
     >
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-violet-950/20 via-transparent to-transparent" />
 

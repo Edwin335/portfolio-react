@@ -10,7 +10,11 @@ function ProtectedRoute({ children }: ProtectedRouteProps) {
   const { session, loading } = useAuth()
 
   if (loading) {
-    return <p className="p-8 text-white">Verificando sesión...</p>
+    return (
+      <div className="min-h-screen bg-app-bg p-8 text-white">
+        <p>Verificando sesión...</p>
+      </div>
+    )
   }
 
   if (!session) {

@@ -111,7 +111,7 @@ export default function ProjectForm({
   }
 
   const inputClass =
-    'w-full rounded-lg border border-white/10 bg-[#080814] px-4 py-3 text-white outline-none transition focus:border-violet-500'
+    'w-full rounded-lg border border-white/10 bg-app-bg px-4 py-3 text-white outline-none transition focus:border-violet-500'
 
   const labelClass =
     'mb-2 block text-sm font-medium text-gray-300'
@@ -120,7 +120,7 @@ export default function ProjectForm({
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-3 sm:items-center sm:p-4">
       <form
         onSubmit={handleSubmit}
-        className="my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl space-y-5 overflow-y-auto rounded-2xl border border-white/10 bg-[#10101f] p-4 shadow-2xl sm:max-h-[90vh] sm:p-6"
+        className="my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl space-y-5 overflow-y-auto rounded-2xl border border-white/10 bg-app-surface p-4 shadow-2xl sm:max-h-[90vh] sm:p-6"
       >
         <h3 className="text-xl font-bold">
           {initialProject ? 'Editar proyecto' : 'Nuevo proyecto'}

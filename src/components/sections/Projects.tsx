@@ -25,7 +25,7 @@ function Projects() {
   }, [])
 
   return (
-    <section id="proyectos" className="bg-[#080814] px-6 py-24">
+    <section id="proyectos" className="bg-app-bg px-6 py-24">
       <div className="mx-auto max-w-6xl">
         <div className="mb-14 text-center">
           <span className="text-sm font-semibold uppercase tracking-widest text-violet-400">
@@ -61,7 +61,7 @@ function Projects() {
                 className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition hover:-translate-y-2 hover:border-violet-500/50"
               >
                 {/* Imagen del proyecto */}
-                <div className="flex h-44 items-center justify-center overflow-hidden bg-gradient-to-br from-violet-950 to-[#171329]">
+                <div className="flex h-44 items-center justify-center overflow-hidden bg-gradient-to-br from-violet-950 to-app-surface-violet">
                   {project.image_url ? (
                     <img
                       src={project.image_url}

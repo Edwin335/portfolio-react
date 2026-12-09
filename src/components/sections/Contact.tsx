@@ -38,7 +38,7 @@ function Contact() {
 
   if (loading) {
     return (
-      <section id="contacto" className="bg-[#080812] px-6 py-24">
+      <section id="contacto" className="bg-app-bg-deep px-6 py-24">
         <div className="mx-auto max-w-5xl text-center text-gray-400">
           Cargando contacto...
         </div>
@@ -49,7 +49,7 @@ function Contact() {
   if (!content) return null
 
   return (
-    <section id="contacto" className="bg-[#080812] px-6 py-24">
+    <section id="contacto" className="bg-app-bg-deep px-6 py-24">
       <div className="mx-auto max-w-5xl">
         <div className="mb-14 text-center">
           <span className="text-sm font-semibold uppercase tracking-widest text-violet-400">

@@ -208,7 +208,7 @@ function Admin() {
     }`
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#080814] text-white md:flex-row">
+    <div className="flex min-h-screen flex-col bg-app-bg text-white md:flex-row">
       {/* Mobile header */}
       <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.02] p-4 md:hidden">
         <h1 className="text-2xl font-bold">
@@ -238,7 +238,7 @@ function Admin() {
       <aside
         className={`
           fixed inset-y-0 left-0 z-50 flex w-1/2 max-w-72 flex-col
-          border-r border-white/10 bg-[#10101f] p-4 shadow-2xl
+          border-r border-white/10 bg-app-surface p-4 shadow-2xl
           transition-transform duration-300
           md:sticky md:top-0 md:z-auto md:flex md:min-h-screen
           md:w-64 md:max-w-none md:shrink-0 md:translate-x-0

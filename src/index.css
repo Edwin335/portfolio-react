@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+/* Colores del portafolio. Generan clases como bg-app-bg o to-app-surface-alt. */
+@theme {
+  --color-app-bg: #080814;            /* Fondo principal: Hero, Proyectos, Navbar, Login y Admin */
+  --color-app-bg-alt: #0b0b18;        /* Secciones alternas: Conóceme y Habilidades */
+  --color-app-bg-deep: #080812;       /* Contacto y Footer */
+  --color-app-surface: #10101f;       /* Paneles e inputs del admin */
+  --color-app-surface-alt: #101020;   /* Tarjeta y etiqueta del Hero */
+  --color-app-surface-violet: #171329; /* Fondo de proyectos sin imagen */
+}

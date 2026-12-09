@@ -34,7 +34,7 @@ function Login() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#080814] px-6">
+    <main className="flex min-h-screen items-center justify-center bg-app-bg px-6">
       <section className="w-full max-w-md rounded-2xl border border-white/10 bg-white/[0.03] p-8">
         <h1 className="text-center text-3xl font-bold text-white">
           Panel administrativo
