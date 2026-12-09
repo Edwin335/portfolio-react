@@ -1,6 +1,12 @@
 
 import { supabase } from '../lib/supabase'
 import type { Project } from '../types/project'
+import {
+  STORAGE_BUCKETS,
+  getPathFromPublicUrl,
+  removeFiles,
+  uploadFile,
+} from './storageService'
 
 // Consultar todos los proyectos (administrador)
 export async function getProjects(): Promise<Project[]> {
@@ -74,21 +80,17 @@ export async function uploadProjectImage(file: File): Promise<string> {
   const fileName = `${crypto.randomUUID()}-${file.name
     .replace(/[^a-zA-Z0-9.-]/g, '-')}`
 
-  const { error } = await supabase.storage
-    .from('project-images')
-    .upload(fileName, file, {
+  const { publicUrl } = await uploadFile(
+    STORAGE_BUCKETS.projectImages,
+    fileName,
+    file,
+    {
       cacheControl: '3600',
       contentType: file.type,
-      upsert: false,
-    })
+    },
+  )
 
-  if (error) throw error
-
-  const { data } = supabase.storage
-    .from('project-images')
-    .getPublicUrl(fileName)
-
-  return data.publicUrl
+  return publicUrl
 }
 
 // Eliminar imagen de un proyecto
@@ -97,17 +99,14 @@ export async function deleteProjectImage(
 ): Promise<void> {
   if (!imageUrl) return
 
-  const marker = '/storage/v1/object/public/project-images/'
-
-  const imagePath = imageUrl.split(marker)[1]
+  const imagePath = getPathFromPublicUrl(
+    STORAGE_BUCKETS.projectImages,
+    imageUrl,
+  )
 
   if (!imagePath) {
     throw new Error('La URL de la imagen no pertenece al bucket esperado.')
   }
 
-  const { error } = await supabase.storage
-    .from('project-images')
-    .remove([decodeURIComponent(imagePath)])
-
-  if (error) throw error
+  await removeFiles(STORAGE_BUCKETS.projectImages, [imagePath])
 }

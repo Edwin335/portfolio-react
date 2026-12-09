@@ -2,11 +2,14 @@
 import { useEffect, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import { Plus, Trash2, Save, X, ImagePlus } from 'lucide-react'
-import { supabase } from '../../lib/supabase'
 import {
   getPortfolioContent,
   updatePortfolioContent,
 } from '../../services/portfolioContentService'
+import {
+  deleteSkillIcons,
+  uploadSkillIcon,
+} from '../../services/skillIconService'
 import type { SkillCategory } from '../../types/portfolioContent'
 
 function SkillsForm() {
@@ -136,28 +139,15 @@ function SkillsForm() {
     setUploadingCategory(categoryId)
 
     try {
-      const filePath = `${categoryId}/${crypto.randomUUID()}.png`
-
-      const { error: uploadError } = await supabase.storage
-        .from('skill-icons')
-        .upload(filePath, file, {
-          contentType: 'image/png',
-          upsert: false,
-        })
-
-      if (uploadError) throw uploadError
-
-      const { data } = supabase.storage
-        .from('skill-icons')
-        .getPublicUrl(filePath)
+      const { path, publicUrl } = await uploadSkillIcon(categoryId, file)
 
       setCategories((current) =>
         current.map((category) =>
           category.id === categoryId
             ? {
                 ...category,
-                icon_url: data.publicUrl,
-                icon_path: filePath,
+                icon_url: publicUrl,
+                icon_path: path,
               }
             : category
         )
@@ -214,14 +204,10 @@ function SkillsForm() {
             typeof path === 'string' && !currentPaths.has(path)
         )
 
-      if (pathsToDelete.length > 0) {
-        const { error: deleteError } = await supabase.storage
-          .from('skill-icons')
-          .remove(pathsToDelete)
-
-        if (deleteError) {
-          console.error('No se pudieron limpiar algunos íconos:', deleteError)
-        }
+      try {
+        await deleteSkillIcons(pathsToDelete)
+      } catch (deleteError) {
+        console.error('No se pudieron limpiar algunos íconos:', deleteError)
       }
 
       setCategories(cleanCategories)
